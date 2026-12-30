@@ -13,6 +13,8 @@ jobs:
         with:
           gradle-version: '8.13'
       - run: unzip -o "$(ls Jarvis-fixed* | head -n 1)"
+      - run: |
+          sed -i 's/object : UtteranceProgressListener() {/& override fun onStart(id: String?) {}/' Jarvis/app/src/main/java/app/jarvis/assistant/JarvisService.kt
       - run: gradle assembleDebug
         working-directory: Jarvis
       - uses: actions/upload-artifact@v4
