@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: unzip Jarvis-fixed.zip
+      - run: unzip -o "$(ls Jarvis-fixed* | head -n 1)"
       - run: gradle assembleDebug
         working-directory: Jarvis
       - uses: actions/upload-artifact@v4
